@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: geopolitical-empire
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: "true"
+    startCommand: python server.py
+    healthCheckPath: /manifest.webmanifest

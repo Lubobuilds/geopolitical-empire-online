@@ -93,7 +93,7 @@ class H(BaseHTTPRequestHandler):
             with LOCK: b,c=api(s.path[5:],d),200
         except Err as e: b,c={'err':str(e)},400
         except (ValueError,KeyError,TypeError,AttributeError): b,c={'err':'bad'},400
-        b=json.dumps(b).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Cache-Control','no-store');s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
+        b=json.dumps(b).encode();s.send_response(c);s.send_header('Content-Type','application/json');s.send_header('Cache-Control','no-store');s.send_header('Access-Control-Allow-Origin','*');s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
     def log_message(s,*a): pass
 if __name__=='__main__':
     port=int(sys.argv[1]) if len(sys.argv)>1 else 8790
